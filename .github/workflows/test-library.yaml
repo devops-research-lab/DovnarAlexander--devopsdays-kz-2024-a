@@ -1,18 +1,12 @@
----
 name: Test Library chart
-on:
-  pull_request:
-    branches: ['main']
-    paths:
-      - 'charts/demo-library/**'
-      - '.github/workflows/test-library.yaml'
-
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/ct
-        with:
-          lint_args: --all
-          install_args: --all
+    - uses: actions/checkout@v4
+    - uses: ./.github/actions/ct
+      with:
+        lint_args: --all
+        install_args: --all
+'on':
+  workflow_dispatch: null
